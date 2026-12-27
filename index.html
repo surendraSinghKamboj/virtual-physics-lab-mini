@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Virtual Physics Lab: free fall, projectile motion, pendulum</title>
+<meta name="description" content="A tiny open-source virtual physics lab: physics simulations for free fall, projectile motion and the simple pendulum.">
+<style>
+ body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px}
+ section{border:1px solid #ccd;border-radius:12px;padding:12px 16px;margin:14px 0}
+ label{display:block;margin:6px 0}input{width:100%}output{font-weight:700;display:block;margin:8px 0}
+</style>
+</head>
+<body>
+<h1>Mini virtual physics lab</h1>
+<p>Move a slider and read the result. g = 9.8 m/s², no air resistance.</p>
+<section><h2>Free fall</h2>
+<label>Height <span id="hv"></span> m <input id="h" type="range" min="1" max="100" value="45"></label>
+<output id="ff"></output>
+<a href="https://www.practisci.com/labs/11-2-free-fall">3D free fall lab</a></section>
+<section><h2>Projectile motion</h2>
+<label>Launch speed <span id="uv"></span> m/s <input id="u" type="range" min="5" max="50" value="20"></label>
+<label>Angle <span id="av"></span>° <input id="a" type="range" min="1" max="89" value="45"></label>
+<output id="pr"></output>
+<a href="https://www.practisci.com/labs/11-3-projectile-motion">3D projectile motion lab</a></section>
+<section><h2>Simple pendulum</h2>
+<label>Length <span id="lv"></span> m <input id="l" type="range" min="0.1" max="3" step="0.05" value="1"></label>
+<output id="pe"></output>
+<a href="https://www.practisci.com/labs/11-13-simple-pendulum">3D simple pendulum lab</a></section>
+<p>Made by the developer of <a href="https://www.practisci.com/">PractiSci</a>.</p>
+<script src="physics.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+function draw() {
+  for (const k of ['h', 'u', 'a', 'l']) $(k + 'v').textContent = $(k).value;
+  const f = freeFall(+$('h').value), p = projectile(+$('u').value, +$('a').value), s = pendulum(+$('l').value);
+  $('ff').textContent = `Time ${f.time.toFixed(2)} s, landing speed ${f.speed.toFixed(1)} m/s`;
+  $('pr').textContent = `Range ${p.range.toFixed(1)} m, max height ${p.height.toFixed(1)} m, flight ${p.time.toFixed(2)} s`;
+  $('pe').textContent = `Period ${s.period.toFixed(2)} s`;
+}
+document.addEventListener('input', draw); draw();
+</script>
+</body>
+</html>
